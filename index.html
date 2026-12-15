@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#0b0e14" />
+  <title>Arquiteto Claude</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #141923;
+      --surface-2: #1b2230;
+      --border: #2a3447;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding: 14px 14px 40px;
+      line-height: 1.4;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    header h1 { font-size: 1.15rem; margin: 0; letter-spacing: -0.02em; }
+    .badge {
+      font-size: 0.72rem;
+      background: rgba(59, 130, 246, 0.18);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+      background: var(--surface);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 9px 6px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin: 0 0 10px;
+      color: #e2e8f0;
+    }
+    label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 11px 0 5px;
+      font-weight: 500;
+    }
+    label:first-of-type { margin-top: 2px; }
+    input, select, textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 10px 11px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+    textarea { min-height: 72px; resize: vertical; }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .chip.selected {
+      background: rgba(59, 130, 246, 0.22);
+      border-color: var(--primary);
+      color: #93c5fd;
+      font-weight: 600;
+    }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--success); color: #042f2e; }
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px;
+      font-size: 0.8rem;
+      margin-top: 8px;
+    }
+    pre {
+      background: #080a0f;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.82rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #cbd5e1;
+      max-height: 320px;
+      overflow-y: auto;
+      margin: 8px 0 0;
+    }
+    .hidden { display: none; }
+    .guide-item {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+    }
+    .guide-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .guide-item strong { display: block; font-size: 0.88rem; margin-bottom: 3px; }
+    .guide-item p { margin: 0; font-size: 0.82rem; color: var(--muted); }
+    .tag-on { color: var(--success); font-weight: 700; }
+    .tag-off { color: var(--danger); font-weight: 700; }
+    .saved-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .saved-bar select { flex: 1; }
+    .btn-small {
+      width: auto;
+      margin: 0;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Arquiteto Claude</h1>
+    <span class="badge">S24 Ultra • Low Token</span>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="trocarAba('criar', this)">1. Criar Novo</button>
+    <button class="tab-btn" onclick="trocarAba('alterar', this)">2. Alterar App</button>
+    <button class="tab-btn" onclick="trocarAba('guia', this)">3. Conectores</button>
+  </div>
+
+  <!-- ABA 1: CRIAR DO ZERO -->
+  <section id="aba-criar">
+    <div class="card">
+      <div class="card-title">Projetos salvos no celular</div>
+      <div class="saved-bar">
+        <select id="lista-salvos" onchange="carregarProjeto()">
+          <option value="">-- Novo rascunho --</option>
+        </select>
+        <button class="btn btn-ghost btn-small" onclick="salvarProjeto()">Salvar</button>
+      </div>
+
+      <label for="c-nome">Nome do Projeto / Repositório GitHub</label>
+      <input id="c-nome" placeholder="Ex.: gestao-pessoal-app ou projeto-moveis" />
+
+      <label for="c-finalidade">Finalidade principal (O que esse app resolve?)</label>
+      <textarea id="c-finalidade" placeholder="Ex.: Controlar gastos mensais, metas de projetos (carro/casa) e alertas de vencimento pelo celular."></textarea>
+
+      <label for="c-publico">Público-alvo e forma de uso</label>
+      <input id="c-publico" placeholder="Ex.: Uso individual meu no S24 Ultra, operação rápida com uma mão, tela escura." />
+
+      <label>Estrutura principal e telas (toque para marcar)</label>
+      <div class="chips" id="chips-estrutura">
+        <span class="chip selected" onclick="toggleChip(this)">Dashboard / Resumo</span>
+        <span class="chip selected" onclick="toggleChip(this)">Cadastro Rápido</span>
+        <span class="chip" onclick="toggleChip(this)">Filtros por Categoria/Projeto</span>
+        <span class="chip" onclick="toggleChip(this)">Metas e Prazos</span>
+        <span class="chip" onclick="toggleChip(this)">Checklist / Tarefas</span>
+        <span class="chip" onclick="toggleChip(this)">Exportar Backup JSON</span>
+      </div>
+
+      <label for="c-regras">Regras de negócio e campos obrigatórios</label>
+      <textarea id="c-regras" placeholder="Ex.: Separar saldo fixo de investimento em projetos; permitir lançar parcelas; calcular quanto sobra livre no mês."></textarea>
+
+      <label for="c-arquitetura">Onde vai rodar e salvar os dados?</label>
+      <select id="c-arquitetura">
+        <option value="pwa_local">Web App / PWA no GitHub Pages + Salvar no Celular (localStorage + Backup JSON)</option>
+        <option value="pwa_firebase">Web App / PWA no GitHub Pages + Banco na Nuvem (Firebase Firestore)</option>
+        <option value="modular_git">Repositório Modular (index.html + style.css + app.js separados para editar sem reler tudo)</option>
+      </select>
+
+      <label for="c-etapa">Como o Claude deve começar? (Controle de Tokens)</label>
+      <select id="c-etapa">
+        <option value="fase1">Fase 1: Só arquitetura de arquivos + plano curto (8 linhas) antes de codar</option>
+        <option value="mvp">Fase 2: Entregar MVP funcional limpo + arquivo MAPA.md do código</option>
+      </select>
+
+      <button class="btn btn-primary" onclick="gerarPromptCriar()">Gerar Prompt de Criação</button>
+    </div>
+  </section>
+
+  <!-- ABA 2: ALTERAR SEM RELER TUDO -->
+  <section id="aba-alterar" class="hidden">
+    <div class="card">
+      <div class="card-title">Alteração Cirúrgica (Zero Releitura)</div>
+
+      <label for="a-repo">Repositório / Nome do App</label>
+      <input id="a-repo" placeholder="Ex.: gestao-pessoal-app" />
+
+      <label for="a-arquivo">Arquivo exato e função/seção alvo</label>
+      <input id="a-arquivo" placeholder="Ex.: app.js -> função calcularSaldoMensal()" />
+
+      <label for="a-mudanca">O que exatamente precisa mudar?</label>
+      <textarea id="a-mudanca" placeholder="Ex.: Adicionar filtro para excluir despesas já pagas da soma do mês atual."></textarea>
+
+      <label for="a-travas">O que NÃO pode ser alterado</label>
+      <input id="a-travas" value="Não alterar layout CSS, nomes de chaves do banco/localStorage nem outras funções." />
+
+      <label for="a-trecho">Cole APENAS o trecho atual da função/bloco (não cole o arquivo todo)</label>
+      <textarea id="a-trecho" placeholder="Cole aqui só as 15-40 linhas onde vai mexer..."></textarea>
+
+      <button class="btn btn-primary" onclick="gerarPromptAlterar()">Gerar Prompt Cirúrgico</button>
+    </div>
+  </section>
+
+  <!-- ABA 3: GUIA REAL DE CONECTORES & MCP -->
+  <section id="aba-guia" class="hidden">
+    <div class="card">
+      <div class="card-title">O que funciona de verdade no S24 Ultra</div>
+
+      <div class="guide-item">
+        <strong>1. Conector GitHub (Claude Web / Claude Code Cloud) — <span class="tag-on">LIGAR</span></strong>
+        <p>Permite ao Claude ler seu repositório na nuvem e salvar alterações direto no GitHub sem você ficar copiando arquivos inteiros pelo celular.</p>
+      </div>
+
+      <div class="guide-item">
+        <strong>2. Conector Google Drive — <span class="tag-on">LIGAR SE USAR DOCS</span></strong>
+        <p>Útil para guardar arquivos de medidas, listas de peças ou regras do projeto em Markdown/Docs para o Claude consultar sob demanda.</p>
+      </div>
+
+      <div class="guide-item">
+        <strong>3. MCPs Locais (Filesystem, Terminal, Docker) — <span class="tag-off">NÃO RODA NO CELULAR</span></strong>
+        <p>Exigem computador ligado rodando processos locais. Não perca tempo tentando configurar MCP local no Android.</p>
+      </div>
+
+      <div class="guide-item">
+        <strong>4. Regra de Economia de Tokens</strong>
+        <p>Cada conector ou MCP ativo injeta ferramentas na memória do chat. Deixe ativo apenas o que vai usar naquela sessão e sempre peça um arquivo <code>MAPA.md</code> curto no repositório.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAÍDA ÚNICA -->
+  <div class="card" id="card-saida">
+    <div class="card-title">Prompt Pronto para o Claude</div>
+    <pre id="saida">Preencha os campos e toque em gerar.</pre>
+    <button class="btn btn-success" id="btn-copiar" onclick="copiarSaida()">Copiar Prompt</button>
+    <button class="btn btn-ghost" onclick="limparCampos()">Limpar Campos</button>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "arquiteto_claude_projetos_v1";
+
+    function trocarAba(aba, el) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      el.classList.add("active");
+      ["criar", "alterar", "guia"].forEach(id => {
+        document.getElementById("aba-" + id).classList.toggle("hidden", id !== aba);
+      });
+      document.getElementById("card-saida").classList.toggle("hidden", aba === "guia");
+    }
+
+    function toggleChip(el) {
+      el.classList.toggle("selected");
+    }
+
+    function gerarPromptCriar() {
+      const nome = document.getElementById("c-nome").value.trim() || "app-pessoal";
+      const finalidade = document.getElementById("c-finalidade").value.trim();
+      const publico = document.getElementById("c-publico").value.trim();
+      const regras = document.getElementById("c-regras").value.trim();
+      const arq = document.getElementById("c-arquitetura").value;
+      const etapa = document.getElementById("c-etapa").value;
+
+      const estruturas = Array.from(document.querySelectorAll("#chips-estrutura .chip.selected"))
+        .map(c => c.textContent.trim());
+
+      const mapArq = {
+        pwa_local: "Web App mobile-first (HTML/CSS/JS) pronto para GitHub Pages, persistência em localStorage com função de exportar/importar backup JSON.",
+        pwa_firebase: "Web App mobile-first (HTML/CSS/JS) pronto para GitHub Pages com estrutura preparada para Firebase Firestore.",
+        modular_git: "Arquitetura modular separada em arquivos pequenos (index.html, style.css, app.js) para permitir futuras edições pontuais sem reler tudo."
+      }[arq];
+
+      const mapEtapa = etapa === "fase1"
+        ? "NÃO escreva o código completo ainda. Entregue apenas: (1) árvore de arquivos enxuta, (2) estrutura dos dados em JSON e (3) plano de implementação em no máximo 8 tópicos curtos para minha aprovação."
+        : "Entregue o código funcional completo, limpo, responsivo para celular (tema escuro) e inclua no final um bloco curto chamado MAPA.md listando cada arquivo e função criada (para futuras alterações sem reler o projeto todo).";
+
+      const prompt = [
+        `### NOVO PROJETO: ${nome}`,
+        finalidade ? `- **Finalidade:** ${finalidade}` : "",
+        publico ? `- **Público-alvo e uso:** ${publico}` : "",
+        estruturas.length ? `- **Estrutura e telas principais:** ${estruturas.join(", ")}` : "",
+        regras ? `- **Regras de negócio e dados:** ${regras}` : "",
+        `- **Arquitetura técnica:** ${mapArq}`,
+        "",
+        "### INSTRUÇÕES DE EXECUÇÃO (MODO ECONÔMICO)",
+        `- ${mapEtapa}`,
+        "- Seja direto e técnico. Sem saudações, sem explicações genéricas e sem inventar funcionalidades fora do escopo acima.",
+        "- Se algum requisito crítico estiver ambíguo, faça no máximo 3 perguntas objetivas antes de executar."
+      ].filter(Boolean).join("\n");
+
+      document.getElementById("saida").textContent = prompt;
+      salvarProjeto(true);
+    }
+
+    function gerarPromptAlterar() {
+      const repo = document.getElementById("a-repo").value.trim() || "Projeto";
+      const arquivo = document.getElementById("a-arquivo").value.trim();
+      const mudanca = document.getElementById("a-mudanca").value.trim();
+      const travas = document.getElementById("a-travas").value.trim();
+      const trecho = document.getElementById("a-trecho").value.trim();
+
+      const prompt = [
+        `### ALTERAÇÃO PONTUAL — ${repo}`,
+        arquivo ? `- **Alvo exato:** ${arquivo}` : "",
+        mudanca ? `- **Alteração solicitada:** ${mudanca}` : "",
+        travas ? `- **Restrições (NÃO alterar):** ${travas}` : "",
+        "",
+        "### REGRAS DE SAÍDA",
+        "- NÃO reescreva o arquivo inteiro.",
+        "- Retorne APENAS o bloco/função modificado pronto para substituição, indicando exatamente onde entra.",
+        "- Sem introdução ou resumo final.",
+        trecho ? `\n### TRECHO ATUAL\n\`\`\`\n${trecho}\n\`\`\`` : ""
+      ].filter(Boolean).join("\n");
+
+      document.getElementById("saida").textContent = prompt;
+    }
+
+    function copiarSaida() {
+      const texto = document.getElementById("saida").textContent;
+      navigator.clipboard.writeText(texto).then(() => {
+        const btn = document.getElementById("btn-copiar");
+        btn.textContent = "Copiado para colar no Claude!";
+        setTimeout(() => btn.textContent = "Copiar Prompt", 1800);
+      });
+    }
+
+    function salvarProjeto(silencioso = false) {
+      const nome = document.getElementById("c-nome").value.trim();
+      if (!nome) {
+        if (!silencioso) alert("Digite um nome para o projeto antes de salvar.");
+        return;
+      }
+      const dados = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      dados[nome] = {
+        finalidade: document.getElementById("c-finalidade").value,
+        publico: document.getElementById("c-publico").value,
+        regras: document.getElementById("c-regras").value,
+        arquitetura: document.getElementById("c-arquitetura").value,
+        etapa: document.getElementById("c-etapa").value,
+        chips: Array.from(document.querySelectorAll("#chips-estrutura .chip.selected")).map(c => c.textContent.trim())
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(dados));
+      atualizarListaSalvos(nome);
+    }
+
+    function atualizarListaSalvos(selecionado = "") {
+      const dados = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      const sel = document.getElementById("lista-salvos");
+      sel.innerHTML = '<option value="">-- Novo rascunho --</option>' +
+        Object.keys(dados).map(k => `<option value="${k}" ${k === selecionado ? "selected" : ""}>${k}</option>`).join("");
+    }
+
+    function carregarProjeto() {
+      const nome = document.getElementById("lista-salvos").value;
+      if (!nome) return;
+      const dados = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      const p = dados[nome];
+      if (!p) return;
+      document.getElementById("c-nome").value = nome;
+      document.getElementById("c-finalidade").value = p.finalidade || "";
+      document.getElementById("c-publico").value = p.publico || "";
+      document.getElementById("c-regras").value = p.regras || "";
+      document.getElementById("c-arquitetura").value = p.arquitetura || "pwa_local";
+      document.getElementById("c-etapa").value = p.etapa || "fase1";
+      document.querySelectorAll("#chips-estrutura .chip").forEach(c => {
+        c.classList.toggle("selected", (p.chips || []).includes(c.textContent.trim()));
+      });
+    }
+
+    function limparCampos() {
+      ["c-nome", "c-finalidade", "c-publico", "c-regras", "a-repo", "a-arquivo", "a-mudanca", "a-trecho"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      document.getElementById("saida").textContent = "Preencha os campos e toque em gerar.";
+    }
+
+    atualizarListaSalvos();
+  </script>
+</body>
+</html>
