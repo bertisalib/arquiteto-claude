@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <meta name="theme-color" content="#0b0e14" />
-  link rel="manifest" href="manifest.json" /> logo
+  <link rel="manifest" href="manifest.json" />
   <title>Arquiteto Claude</title>
   <style>
     :root {
@@ -206,10 +206,10 @@
       </div>
 
       <label for="c-nome">Nome do Projeto / Repositório GitHub</label>
-      <input id="c-nome" placeholder="Ex.: gestao-pessoal-app ou projeto-moveis" />
+      <input id="c-nome" placeholder="Ex.: plano-casa-liberdade ou projeto-moveis" />
 
       <label for="c-finalidade">Finalidade principal (O que esse app resolve?)</label>
-      <textarea id="c-finalidade" placeholder="Ex.: Controlar gastos mensais, metas de projetos (carro/casa) e alertas de vencimento pelo celular."></textarea>
+      <textarea id="c-finalidade" placeholder="Ex.: Controlar gastos mensais, metas de projetos e alertas de vencimento pelo celular."></textarea>
 
       <label for="c-publico">Público-alvo e forma de uso</label>
       <input id="c-publico" placeholder="Ex.: Uso individual meu no S24 Ultra, operação rápida com uma mão, tela escura." />
@@ -250,7 +250,7 @@
       <div class="card-title">Alteração Cirúrgica (Zero Releitura)</div>
 
       <label for="a-repo">Repositório / Nome do App</label>
-      <input id="a-repo" placeholder="Ex.: gestao-pessoal-app" />
+      <input id="a-repo" placeholder="Ex.: plano-casa-liberdade" />
 
       <label for="a-arquivo">Arquivo exato e função/seção alvo</label>
       <input id="a-arquivo" placeholder="Ex.: app.js -> função calcularSaldoMensal()" />
@@ -439,6 +439,10 @@
         if (el) el.value = "";
       });
       document.getElementById("saida").textContent = "Preencha os campos e toque em gerar.";
+    }
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
     }
 
     atualizarListaSalvos();
