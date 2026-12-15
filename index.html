@@ -81,6 +81,13 @@
       margin: 0 0 10px;
       color: #e2e8f0;
     }
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 11px 0 5px;
+    }
+    .label-row:first-of-type { margin-top: 2px; }
     label {
       display: block;
       font-size: 0.8rem;
@@ -88,7 +95,22 @@
       margin: 11px 0 5px;
       font-weight: 500;
     }
-    label:first-of-type { margin-top: 2px; }
+    .label-row label { margin: 0; }
+    .mic-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mic-btn.ouvindo {
+      background: rgba(239, 68, 68, 0.22);
+      border-color: var(--danger);
+      color: #fca5a5;
+    }
     input, select, textarea {
       width: 100%;
       background: var(--surface-2);
@@ -100,7 +122,7 @@
       outline: none;
     }
     input:focus, select:focus, textarea:focus { border-color: var(--primary); }
-    textarea { min-height: 72px; resize: vertical; }
+    textarea { min-height: 76px; resize: vertical; }
     .chips {
       display: flex;
       flex-wrap: wrap;
@@ -185,7 +207,7 @@
 
   <header>
     <h1>Arquiteto Claude</h1>
-    <span class="badge">S24 Ultra • Low Token</span>
+    <span class="badge">S24 Ultra • Voz + Low Token</span>
   </header>
 
   <div class="tabs">
@@ -205,14 +227,23 @@
         <button class="btn btn-ghost btn-small" onclick="salvarProjeto()">Salvar</button>
       </div>
 
-      <label for="c-nome">Nome do Projeto / Repositório GitHub</label>
+      <div class="label-row">
+        <label for="c-nome">Nome do Projeto / Repositório GitHub</label>
+        <button type="button" class="mic-btn" onclick="ditarVoz('c-nome', this)">🎤 Falar</button>
+      </div>
       <input id="c-nome" placeholder="Ex.: plano-casa-liberdade ou projeto-moveis" />
 
-      <label for="c-finalidade">Finalidade principal (O que esse app resolve?)</label>
-      <textarea id="c-finalidade" placeholder="Ex.: Controlar gastos mensais, metas de projetos e alertas de vencimento pelo celular."></textarea>
+      <div class="label-row">
+        <label for="c-finalidade">Finalidade principal (O que esse app resolve?)</label>
+        <button type="button" class="mic-btn" onclick="ditarVoz('c-finalidade', this)">🎤 Falar</button>
+      </div>
+      <textarea id="c-finalidade" placeholder="Toque em Falar e dite o objetivo do app..."></textarea>
 
-      <label for="c-publico">Público-alvo e forma de uso</label>
-      <input id="c-publico" placeholder="Ex.: Uso individual meu no S24 Ultra, operação rápida com uma mão, tela escura." />
+      <div class="label-row">
+        <label for="c-publico">Público-alvo e forma de uso</label>
+        <button type="button" class="mic-btn" onclick="ditarVoz('c-publico', this)">🎤 Falar</button>
+      </div>
+      <input id="c-publico" placeholder="Ex.: Uso individual meu no S24 Ultra, operação rápida..." />
 
       <label>Estrutura principal e telas (toque para marcar)</label>
       <div class="chips" id="chips-estrutura">
@@ -224,8 +255,11 @@
         <span class="chip" onclick="toggleChip(this)">Exportar Backup JSON</span>
       </div>
 
-      <label for="c-regras">Regras de negócio e campos obrigatórios</label>
-      <textarea id="c-regras" placeholder="Ex.: Separar saldo fixo de investimento em projetos; permitir lançar parcelas; calcular quanto sobra livre no mês."></textarea>
+      <div class="label-row">
+        <label for="c-regras">Regras de negócio e campos obrigatórios</label>
+        <button type="button" class="mic-btn" onclick="ditarVoz('c-regras', this)">🎤 Falar</button>
+      </div>
+      <textarea id="c-regras" placeholder="Toque em Falar e dite as regras, cálculos ou medidas..."></textarea>
 
       <label for="c-arquitetura">Onde vai rodar e salvar os dados?</label>
       <select id="c-arquitetura">
@@ -249,16 +283,28 @@
     <div class="card">
       <div class="card-title">Alteração Cirúrgica (Zero Releitura)</div>
 
-      <label for="a-repo">Repositório / Nome do App</label>
+      <div class="label-row">
+        <label for="a-repo">Repositório / Nome do App</label>
+        <button type="button" class="mic-btn" onclick="ditarVoz('a-repo', this)">🎤 Falar</button>
+      </div>
       <input id="a-repo" placeholder="Ex.: plano-casa-liberdade" />
 
-      <label for="a-arquivo">Arquivo exato e função/seção alvo</label>
+      <div class="label-row">
+        <label for="a-arquivo">Arquivo exato e função/seção alvo</label>
+        <button type="button" class="mic-btn" onclick="ditarVoz('a-arquivo', this)">🎤 Falar</button>
+      </div>
       <input id="a-arquivo" placeholder="Ex.: app.js -> função calcularSaldoMensal()" />
 
-      <label for="a-mudanca">O que exatamente precisa mudar?</label>
-      <textarea id="a-mudanca" placeholder="Ex.: Adicionar filtro para excluir despesas já pagas da soma do mês atual."></textarea>
+      <div class="label-row">
+        <label for="a-mudanca">O que exatamente precisa mudar?</label>
+        <button type="button" class="mic-btn" onclick="ditarVoz('a-mudanca', this)">🎤 Falar</button>
+      </div>
+      <textarea id="a-mudanca" placeholder="Toque em Falar e dite o que precisa mudar..."></textarea>
 
-      <label for="a-travas">O que NÃO pode ser alterado</label>
+      <div class="label-row">
+        <label for="a-travas">O que NÃO pode ser alterado</label>
+        <button type="button" class="mic-btn" onclick="ditarVoz('a-travas', this)">🎤 Falar</button>
+      </div>
       <input id="a-travas" value="Não alterar layout CSS, nomes de chaves do banco/localStorage nem outras funções." />
 
       <label for="a-trecho">Cole APENAS o trecho atual da função/bloco (não cole o arquivo todo)</label>
@@ -298,13 +344,65 @@
   <!-- SAÍDA ÚNICA -->
   <div class="card" id="card-saida">
     <div class="card-title">Prompt Pronto para o Claude</div>
-    <pre id="saida">Preencha os campos e toque em gerar.</pre>
+    <pre id="saida">Preencha ou dite nos campos e toque em gerar.</pre>
     <button class="btn btn-success" id="btn-copiar" onclick="copiarSaida()">Copiar Prompt</button>
     <button class="btn btn-ghost" onclick="limparCampos()">Limpar Campos</button>
   </div>
 
   <script>
     const STORAGE_KEY = "arquiteto_claude_projetos_v1";
+    let reconhecimentoAtivo = null;
+    let botaoAtivo = null;
+
+    function ditarVoz(campoId, btn) {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        alert("Seu navegador não suporta ditado por voz direto. Use o microfone do teclado Samsung no campo.");
+        return;
+      }
+
+      if (reconhecimentoAtivo) {
+        reconhecimentoAtivo.stop();
+        return;
+      }
+
+      const campo = document.getElementById(campoId);
+      const rec = new SpeechRecognition();
+      rec.lang = "pt-BR";
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+
+      reconhecimentoAtivo = rec;
+      botaoAtivo = btn;
+      btn.classList.add("ouvindo");
+      btn.textContent = "🔴 Ouvindo...";
+
+      rec.onresult = (event) => {
+        const transcricao = event.results[0][0].transcript.trim();
+        if (transcricao) {
+          campo.value = campo.value ? `${campo.value.trim()} ${transcricao}` : transcricao;
+        }
+      };
+
+      rec.onerror = () => {
+        finalizarVoz();
+      };
+
+      rec.onend = () => {
+        finalizarVoz();
+      };
+
+      rec.start();
+    }
+
+    function finalizarVoz() {
+      if (botaoAtivo) {
+        botaoAtivo.classList.remove("ouvindo");
+        botaoAtivo.textContent = "🎤 Falar";
+      }
+      reconhecimentoAtivo = null;
+      botaoAtivo = null;
+    }
 
     function trocarAba(aba, el) {
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -393,7 +491,7 @@
     function salvarProjeto(silencioso = false) {
       const nome = document.getElementById("c-nome").value.trim();
       if (!nome) {
-        if (!silencioso) alert("Digite um nome para o projeto antes de salvar.");
+        if (!silencioso) alert("Digite ou dite um nome para o projeto antes de salvar.");
         return;
       }
       const dados = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
@@ -438,7 +536,7 @@
         const el = document.getElementById(id);
         if (el) el.value = "";
       });
-      document.getElementById("saida").textContent = "Preencha os campos e toque em gerar.";
+      document.getElementById("saida").textContent = "Preencha ou dite nos campos e toque em gerar.";
     }
 
     if ("serviceWorker" in navigator) {
@@ -449,3 +547,4 @@
   </script>
 </body>
 </html>
+
